@@ -30,8 +30,8 @@ async function loadPendingProofs() {
                     <div>
                         <p class="text-[10px] font-black text-indigo-300">REF: ${p.proofId}</p>
                         <p class="text-xs font-bold text-white mt-0.5">${p.taskTitle}</p>
-                        <p class="text-[9px] text-slate-400">User: ${p.userId}${p.username ? ' @' + p.username : ''}</p>
-                    </div>
+                        <p class="text-[9px] text-slate-400">User: ${p.userId}${p.username ? ' @' + escapeHtml(p.username) : ''}</p>
+                        </div>
                     <span class="text-[10px] font-black text-green-400">+${p.reward} USDT</span>
                 </div>
                 ${p.proofType === 'screenshot' ? `
@@ -40,8 +40,8 @@ async function loadPendingProofs() {
                         <button onclick="loadProofImage('${p.proofId}')" class="text-[9px] text-blue-400 font-bold">📸 View Screenshot</button>
                     </div>
                 ` : `
-                    <div class="bg-black/30 p-2 rounded-lg text-[10px] text-blue-300 break-all mb-3">${p.proofText || 'No text'}</div>
-                `}
+                    <div class="bg-black/30 p-2 rounded-lg text-[10px] text-blue-300 break-all mb-3">${escapeHtml(p.proofText || 'No text')}</div>
+                    `}
                 <div class="flex gap-2">
                     <button onclick="processProof('${p.proofId}','approve')" class="flex-1 bg-green-600/20 text-green-400 py-2 rounded-lg text-[9px] font-black uppercase border border-green-500/20">✅ Approve</button>
                     <button onclick="processProof('${p.proofId}','reject')" class="flex-1 bg-red-600/20 text-red-400 py-2 rounded-lg text-[9px] font-black uppercase border border-red-500/20">❌ Reject</button>
