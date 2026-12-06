@@ -203,9 +203,9 @@ let bannerSortMode = 'order';
 let editingBannerId = null;
 
 const BANNER_ACTION_TARGETS = {
-  'tab': ['home', 'earn', 'history', 'friends', 'admin', 'profile', 'shop', 'reminders'],
+  'tab': ['home', 'earn', 'friends', 'admin', 'profile', 'shop', 'reminders'],
   'shop-section': ['courses', 'apk', 'my-purchases'],
-  'earn-section': ['ads', 'daily', 'youtube']
+  'earn-section': ['ads', 'youtube']
 };
 
 async function loadAdminBanners() {
