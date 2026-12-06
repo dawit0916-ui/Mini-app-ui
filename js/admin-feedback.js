@@ -48,11 +48,11 @@ async function loadAdminFeedback(filter) {
                             <div class="flex items-center gap-2 mb-1 flex-wrap">
                                 <span class="badge-tx text-[8px] px-2 py-0.5 rounded border ${cfg.badge}">${cfg.icon} ${f.type}</span>
                             </div>
-                            <p class="text-[10px] font-bold text-slate-300">User: ${f.user_id}${f.username ? ' @' + f.username : ''}</p>
+                            <p class="text-[10px] font-bold text-slate-300">User: ${f.user_id}${f.username ? ' @' + escapeHtml(f.username) : ''}</p>
                             <p class="text-[9px] text-slate-500 mt-0.5">${date}</p>
                         </div>
                     </div>
-                    <p class="text-[10px] text-slate-400 leading-relaxed bg-black/20 p-2 rounded-lg">${f.message}</p>
+                    <p class="text-[10px] text-slate-400 leading-relaxed bg-black/20 p-2 rounded-lg">${escapeHtml(f.message)}</p>
                     <div class="flex gap-2 mt-3">
                         ${f.status !== 'reviewed' ? `<button onclick="updateFeedbackStatus('${f._id}', 'reviewed')" class="flex-1 bg-blue-600/20 text-blue-400 border border-blue-500/20 py-1.5 rounded-lg text-[9px] font-black uppercase active:scale-95 transition-all">Mark Reviewed</button>` : ''}
                         ${f.status !== 'resolved' ? `<button onclick="updateFeedbackStatus('${f._id}', 'resolved')" class="flex-1 bg-green-600/20 text-green-400 border border-green-500/20 py-1.5 rounded-lg text-[9px] font-black uppercase active:scale-95 transition-all">Mark Resolved</button>` : ''}
