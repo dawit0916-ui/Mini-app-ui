@@ -50,7 +50,6 @@ function switchTab(tabId, btn) {
     if(tabId === 'earn') loadAndShowAdsgram();
     if(tabId === 'history') loadUserHistory();
     if(tabId === 'friends') loadReferralData();
-    if(tabId === 'marketplace') loadMarketplaceTasks();
     if(tabId === 'tasks');
     if(tabId === 'posts');
     if(tabId === 'myposts');
@@ -80,7 +79,6 @@ function switchAdminPanel(panelId) {
         'panel-support',
         'panel-ad-manager',
         'panel-banners',
-        'panel-marketplace-review',
         'panel-feedback'
     ];
     
@@ -111,7 +109,6 @@ function switchAdminPanel(panelId) {
                     if (panelId === 'panel-console') conStartBackendStream();
                     if (panelId === 'panel-broadcast') { document.getElementById('broadcast-msg').value = '';}
                     if (panelId === 'panel-banners') loadAdminBanners();
-                    if (panelId === 'panel-marketplace-review') loadMarketplaceReviewQueue();
                 } else {
                     el.classList.add('hidden');
                 }
