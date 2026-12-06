@@ -35,7 +35,6 @@ const COMPONENTS = [
     { url: 'components/tab-home.html',       mount: 'mount-tab-home' },
     { url: 'components/tab-friends.html',    mount: 'mount-tab-friends' },
     { url: 'components/tab-earn.html',       mount: 'mount-tab-earn' },
-    { url: 'components/marketplace.html',    mount: 'mount-marketplace' },
     { url: 'components/tab-shop.html',       mount: 'mount-tab-shop' },
     { url: 'components/tab-profile.html',    mount: 'mount-tab-profile' },
     { url: 'components/tab-reminders.html',  mount: 'mount-tab-reminders' },
@@ -56,7 +55,6 @@ const SCRIPTS = [
     'js/navigation.js',
     'js/verification.js',
     'js/tasks.js',
-    'js/marketplace.js',
     'js/youtube-tasks.js',
     'js/ad-click-gate.js',
     'js/earn-ads.js',
@@ -75,7 +73,6 @@ const SCRIPTS = [
     'js/admin-console.js',
     'js/admin-proofs.js',
     'js/broadcast.js',
-    'js/admin-marketplace.js',
     'js/admin-feedback.js',
 ];
 
