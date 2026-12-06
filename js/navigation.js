@@ -50,12 +50,8 @@ function switchTab(tabId, btn) {
     if(tabId === 'earn') loadAndShowAdsgram();
     if(tabId === 'history') loadUserHistory();
     if(tabId === 'friends') loadReferralData();
-    if(tabId === 'tasks');
-    if(tabId === 'posts');
-    if(tabId === 'myposts');
     if(tabId === 'admin') loadAdminData();
     if(tabId === 'profile') loadUserProfileMetrics();
-
     if(tabId === 'shop') { if (shopState.courses.length === 0) loadShopCourses(); }
     if(tabId === 'reminders') {
     loadReminderConfig();  // ✅ FIX: Load toggle config FIRST (which also loads stats)
