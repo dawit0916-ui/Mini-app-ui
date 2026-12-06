@@ -1,4 +1,4 @@
-
+const _q = s => encodeURIComponent(s || '').replace(/'/g, '%27');
 async function loadAdminTickets(filter = 'open') {
     currentTicketFilter = filter;
     const container = document.getElementById('admin-ticket-list');
@@ -49,10 +49,10 @@ async function loadAdminTickets(filter = 'open') {
                                 <span class="text-[9px] font-mono text-slate-500">${t.ticket_id || String(t._id).substring(0, 8)}</span>
                                 <span class="badge-tx text-[8px] px-2 py-0.5 rounded border ${cfg.badge}">${cfg.label}</span>
                             </div>
-                            <p class="text-[10px] font-bold text-slate-300">User: ${t.user_id}${t.username ? ' @' + t.username : ''}</p>
+                            <p class="text-[10px] font-bold text-slate-300">User: ${t.user_id}${t.username ? ' @' + escapeHtml(t.username) : ''}</p>
                             <p class="text-[9px] text-slate-500 mt-0.5">${date}</p>
                         </div>
-                        <button onclick="openTicketReplyDrawer('${t._id}', \`${(t.message || '').replace(/`/g, "'")}\`, \`${(t.admin_reply || '').replace(/`/g, "'")}\`, '${t.ticket_id || ''}')"
+                        <button onclick="openTicketReplyDrawer('${t._id}', decodeURIComponent('${_q(t.message)}'), decodeURIComponent('${_q(t.admin_reply)}'), '${escapeHtml(t.ticket_id || '')}')"
                             class="bg-teal-600/20 text-teal-400 border border-teal-500/20 px-3 py-1.5 rounded-lg text-[9px] font-black uppercase shrink-0 active:scale-95 transition-all">
                             ${t.status === 'resolved' ? 'View' : 'Reply'}
                         </button>
