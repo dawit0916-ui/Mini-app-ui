@@ -347,8 +347,7 @@ mainEl.addEventListener('touchend', async (e) => {
     if (activeTab === 'home')           await loadAvailableTasks();
     if (activeTab === 'friends')        await loadReferralData();
     if (activeTab === 'profile')        await loadUserProfileMetrics();
-    if (activeTab === 'earn')           await loadAdsWatchList();
-    if (activeTab === 'marketplace')    await loadMarketplaceTasks()
+    if (activeTab === 'earn')           await loadAdsWatchList()
 
     try {
         const data = await secureFetch('/api/secure/profile');
