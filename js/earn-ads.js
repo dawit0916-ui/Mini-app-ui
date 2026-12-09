@@ -281,7 +281,7 @@ let currentLeaderboardType = 'points';
    EARN HUB NAVIGATION
    ============================================================ */
 // Replace existing openEarnSection(...) with this
-function openEarnSection(section, task) {
+function openEarnSection(section) {
   // hide the hub view if present
   document.getElementById('earn-hub-view')?.classList.add('hidden');
 
@@ -318,11 +318,6 @@ function openEarnSection(section, task) {
  
   } else if (section === 'youtube' && typeof loadYoutubeTasks === 'function') {
     loadYoutubeTasks();
-  }
-
-  // If a task detail needs opening, call handler if present
-  if (task && typeof openTaskDetail === 'function') {
-    try { openTaskDetail(task); } catch (e) { console.error('openTaskDetail error', e); }
   }
 }
 function closeEarnSection() {

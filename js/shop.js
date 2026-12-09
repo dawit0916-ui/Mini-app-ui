@@ -120,7 +120,7 @@ function renderCourses() {
 
         const thumbnail = course.thumbnail
             ? `assets/thumbnails/${course.thumbnail}`
-            : "assets/thumbnails/default.png";
+            : "assets/thumbnails/default.webp";
 
         return `
         <div onclick="openCourseDetail('${course._id}')" class="glass p-3 rounded-2xl border border-purple-500/20 cursor-pointer hover:bg-white/10 active:scale-95 transition-all">
@@ -130,7 +130,7 @@ function renderCourses() {
                     src="${thumbnail}"
                     alt="${escapeHtml(course.title)}"
                     class="w-full h-full object-cover"
-                    onerror="this.src='assets/thumbnails/default.png'">
+                    onerror="this.onerror=null;this.src='assets/thumbnails/default.webp'">
             </div>
 
             <h4 class="text-xs font-black text-white mb-1 line-clamp-2">
@@ -220,7 +220,7 @@ function renderMyPurchases() {
     list.innerHTML = shopState.myPurchases.filter(p => p && p.productId).map(purchase => {
         const thumbnail = purchase.productId.thumbnail
             ? `assets/thumbnails/${purchase.productId.thumbnail}`
-            : "assets/thumbnails/default.png";
+            : "assets/thumbnails/default.webp";
 
         return `
         <div class="glass p-4 rounded-2xl border border-green-500/20">
@@ -230,7 +230,7 @@ function renderMyPurchases() {
                     src="${thumbnail}"
                     alt="${escapeHtml(purchase.productId.title)}"
                     class="w-16 h-16 rounded-xl object-cover"
-                    onerror="this.src='assets/thumbnails/default.png'">
+                    onerror="this.onerror=null;this.src='assets/thumbnails/default.webp'">
 
                 <div class="flex-1">
                     <div class="flex justify-between items-start">
@@ -267,7 +267,7 @@ async function openCourseDetail(productId) {
 
         const thumbnail = product.thumbnail
             ? `assets/thumbnails/${product.thumbnail}`
-            : "assets/thumbnails/default.png";
+            : "assets/thumbnails/default.webp";
 
         const modal = document.getElementById('shop-course-detail-modal');
         document.getElementById('course-detail-title').textContent = product.title;
@@ -281,7 +281,7 @@ async function openCourseDetail(productId) {
                         src="${thumbnail}"
                         alt="${escapeHtml(product.title)}"
                         class="w-full h-full object-cover"
-                        onerror="this.src='assets/thumbnails/default.png'">
+                        onerror="this.onerror=null;this.src='assets/thumbnails/default.webp'">
                 </div>
 
                 <p class="text-[9px] text-slate-500 uppercase font-black mb-3">
