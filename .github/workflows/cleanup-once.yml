@@ -1,0 +1,60 @@
+name: One-time openTaskDetail + default.webp (delete after use)
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: write
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Apply edits
+        run: |
+          node - <<'EOF'
+          const fs = require('fs');
+          const edits = [
+            ['js/earn-ads.js',
+             "\n  // If a task detail needs opening, call handler if present\n  if (task && typeof openTaskDetail === 'function') {\n    try { openTaskDetail(task); } catch (e) { console.error('openTaskDetail error', e); }\n  }\n",
+             "", 1],
+            ['js/earn-ads.js', "function openEarnSection(section, task) {", "function openEarnSection(section) {", 1],
+            ['js/shop.js', ": \"assets/thumbnails/default.png\";", ": \"assets/thumbnails/default.webp\";", 3],
+            ['js/shop.js', "onerror=\"this.src='assets/thumbnails/default.png'\"", "onerror=\"this.onerror=null;this.src='assets/thumbnails/default.webp'\"", 3],
+          ];
+          const files = {}; let bad = 0;
+          for (const [f, find, rep, n] of edits) {
+            if (!(f in files)) files[f] = fs.readFileSync(f, 'utf8');
+            const count = files[f].split(find).length - 1;
+            if (count === n) { files[f] = files[f].split(find).join(rep); console.log('OK   ', f, '|', n, 'x', JSON.stringify(find.slice(0, 40))); }
+            else if (count === 0 && (rep === '' ? !files[f].includes('openTaskDetail') : files[f].includes(rep))) { console.log('SKIP (done)', f, '|', JSON.stringify(find.slice(0, 40))); }
+            else { console.log('FAIL (found ' + count + ', expected ' + n + ')', f, '|', JSON.stringify(find.slice(0, 40))); bad++; }
+          }
+          for (const f in files) {
+            if (/openTaskDetail/.test(files[f]) || /thumbnails\/default\.png/.test(files[f])) { console.log('FAIL (old text still present)', f); bad++; }
+          }
+          if (bad) { console.log('\nStopped. Nothing was written.'); process.exit(1); }
+          for (const f in files) fs.writeFileSync(f, files[f]);
+          console.log('\nDone.');
+          EOF
+      - name: Check syntax
+        run: |
+          for f in js/*.js; do node --check "$f"; done
+          node tools/bundle.js
+      - name: Commit and start the build
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git add js
+          if git diff --cached --quiet; then
+            echo "Nothing to change"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git commit -m "cleanup: remove openTaskDetail, default thumbnail to webp"
+          git pull --rebase
+          git push
+          gh workflow run tailwind.yml
