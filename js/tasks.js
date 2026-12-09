@@ -220,14 +220,6 @@ function setTaskEditIconFromPath(imagePath) {
         btn.classList.toggle('border-white/10', !isSelected);
     });
 }
-// Logic to dynamically add a new category option to the dropdown
-function updateCategoryDropdown(categoryName) {
-    const dropdown = document.getElementById('new-task-category');
-    const option = document.createElement('option');
-    option.value = categoryName;
-    option.text = categoryName;
-    dropdown.add(option);
-}
 function updateTaskIconVisibility(prefix) {
     const type = document.querySelector(`input[name="${prefix === 'add' ? 'task-add-verify-type' : 'edit-task-type'}"]:checked`)?.value;
     const autoNote = document.getElementById(`${prefix}-task-icon-auto-note`);

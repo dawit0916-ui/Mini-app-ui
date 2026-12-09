@@ -19,27 +19,6 @@ function copyRefLink() {
     navigator.clipboard.writeText(input.value);
     showNotificationToast("Referral link copied to clipboard successfully!", "success");
   }
- async function addNewCategory() {
-    const input = document.getElementById('new-category-name');
-    const name = input.value.trim();
-    if(!name) return showAppAlert("Please provide a category name.", 'warning')
-    
-    // Send it to your backend if you want it persistent, 
-    // or push it right directly into the DOM dropdown picker element layout:
-    updateCategoryDropdown(name);
-    
-    // Also build a new filter chip dynamically for the main task navigation bar layout
-    const catBar = document.getElementById('category-bar');
-    if(catBar) {
-        catBar.insertAdjacentHTML('beforeend', `
-            <button onclick="filterTasks(decodeURIComponent('${encodeURIComponent(name).replace(/'/g, '%27')}'), this)" class="category-chip">${escapeHtml(name)}</button>
-        `);
-    }
-    
-    input.value = '';
-    showAppAlert(`Category "${name}" added successfully!`, 'success')
-    }
-
 // Update referral settings (already exists, enhanced)
 async function saveRefSettings() {
     const bonus = parseFloat(document.getElementById('set-ref-bonus').value);
