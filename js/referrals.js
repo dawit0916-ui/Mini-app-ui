@@ -32,7 +32,7 @@ function copyRefLink() {
     const catBar = document.getElementById('category-bar');
     if(catBar) {
         catBar.insertAdjacentHTML('beforeend', `
-            <button onclick="filterTasks('${name}', this)" class="category-chip">${name}</button>
+            <button onclick="filterTasks(decodeURIComponent('${encodeURIComponent(name).replace(/'/g, '%27')}'), this)" class="category-chip">${escapeHtml(name)}</button>
         `);
     }
     
@@ -109,7 +109,7 @@ async function loadReferralData() {
             const isReady = !!f.active;
             const earned = f.commission_earned || 0;            const progress = Math.min((f.tasks_done / tasksRequired) * 100, 100);
             const displayName = f.first_name || f.username || "Anonymous User";
-            const initial = displayName.charAt(0).toUpperCase();
+            const initial = escapeHtml(displayName.charAt(0).toUpperCase());
             
             if (isReady) activeTotal++;
             commTotal += earned;
@@ -140,7 +140,7 @@ async function loadReferralData() {
             <!-- Name + status -->
             <div class="flex-1 min-w-0">
                 <div class="flex items-center justify-between mb-1">
-                    <p class="text-sm font-black text-white truncate">${displayName}</p>
+                    <p class="text-sm font-black text-white truncate">${escapeHtml(displayName)}</p>
                     <div class="flex items-center gap-1 flex-shrink-0 ml-2">
                         <img src="/assets/images/dash-coin.webp" class="w-3.5 h-3.5 object-contain">
                         <span class="text-xs font-black ${earned > 0 ? 'text-orange-300' : 'text-slate-600'}">

@@ -44,7 +44,7 @@ function conRender() {
              onmouseout="this.style.background='transparent'">
             <span style="color:#45475a;font-size:9px;min-width:55px;padding-top:3px;flex-shrink:0">${e.time}</span>
             <span style="font-size:9px;padding:1px 5px;border-radius:3px;background:${BADGES[e.level]};color:${COLORS[e.level]};min-width:38px;text-align:center;flex-shrink:0;font-weight:800">${e.level.toUpperCase()}</span>
-            <span style="color:${COLORS[e.level]};font-size:11px;flex:1;white-space:pre-wrap;word-break:break-all">${e.message}</span>
+            <span style="color:${COLORS[e.level]};font-size:11px;flex:1;white-space:pre-wrap;word-break:break-all">${escapeHtml(e.message)}</span>
             <button onclick="conCopyEntry(this)" title="Copy" style="flex-shrink:0;font-size:11px;padding:0 4px;color:#6c7086;background:transparent;border:none;cursor:pointer;">⧉</button>
         </div>
     `).join('');
@@ -182,7 +182,7 @@ async function conRunBackend() {
             tg.HapticFeedback.notificationOccurred(res.error ? 'error' : 'success');
 
         } catch (e) {
-            outputEl.innerHTML = `<div style="color:#f38ba8;">Network error: ${e.message}</div>`;
+            outputEl.innerHTML = `<div style="color:#f38ba8;">Network error: ${escapeHtml(e.message)}</div>`;
                _conBackendLastText = 'Network error: ' + e.message;
         } finally {
             runBtn.disabled = false;
@@ -288,11 +288,11 @@ async function conPasteBackend() {
                     <div class="glass p-4 border-l-2 ${isOnline ? 'border-green-500' : 'border-slate-600'} flex justify-between items-center">
                         <div class="flex items-center gap-3">
                             <div class="w-9 h-9 rounded-full bg-gradient-to-br from-red-500 to-rose-700 flex items-center justify-center text-xs font-black">
-                                ${(a.first_name || a.username || 'A').charAt(0).toUpperCase()}
+                                ${escapeHtml((a.first_name || a.username || 'A').charAt(0).toUpperCase())}
                             </div>
                             <div>
-                                <p class="text-xs font-black text-white">${a.first_name || 'Admin'}</p>
-                                <p class="text-[9px] text-slate-400">${a.username ? '@' + a.username : 'ID: ' + a.user_id}</p>
+                                <p class="text-xs font-black text-white">${escapeHtml(a.first_name || 'Admin')}</p>
+                                <p class="text-[9px] text-slate-400">${a.username ? '@' + escapeHtml(a.username) : 'ID: ' + a.user_id}</p>
                             </div>
                         </div>
                         <div class="text-right">
@@ -334,7 +334,7 @@ async function conPasteBackend() {
                     <div class="flex items-start gap-3 p-3 bg-white/[0.02] border border-white/5 rounded-xl">
                         <span class="text-base flex-shrink-0">${icon}</span>
                         <div class="flex-1 min-w-0">
-                            <p class="text-[10px] font-bold text-white">${log.description || log.action}</p>
+                            <p class="text-[10px] font-bold text-white">${escapeHtml(log.description || log.action)}</p>
                             <p class="text-[9px] text-slate-500 mt-0.5">
                                 ${log.admin_name || 'Admin'} · ${timeAgo}
                             </p>

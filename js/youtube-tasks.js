@@ -40,7 +40,7 @@ async function loadYoutubeTasks() {
                         <img src="/assets/images/icon-youtube.webp" class="w-12 h-12 object-contain drop-shadow-lg shrink-0">
                     `}
                     <div class="min-w-0">
-                        <h4 class="text-sm font-bold text-white truncate">${t.title}</h4>
+                        <h4 class="text-sm font-bold text-white truncate">${escapeHtml(t.title)}</h4>
                         <span class="text-[10px] text-green-400 font-black tracking-wide block mt-0.5">+${t.reward.toFixed(2)} DASH</span>
                     </div>
                 </div>
@@ -187,7 +187,7 @@ async function loadAdminYoutubeTaskList() {
         container.innerHTML = tasks.map(t => `
             <div class="glass p-3 flex justify-between items-center border-white/5 ${t.enabled === false ? 'opacity-50' : ''}">
                 <div class="min-w-0">
-                    <p class="text-xs font-bold truncate">${t.title}</p>
+                    <p class="text-xs font-bold truncate">${escapeHtml(t.title)}</p>
                     <p class="text-[9px] text-green-400">+${t.reward} DASH · ${(t.claimedBy || []).length} claimed</p>
                     <p class="text-[9px] text-slate-500 font-mono">Code: ${t.code}</p>
                 </div>

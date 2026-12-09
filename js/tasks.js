@@ -40,7 +40,7 @@ async function loadAdminTaskList() {
     container.innerHTML = taskArray.map(t => `
         <div class="glass p-3 flex justify-between items-center border-white/5 ${t.enabled === false ? 'opacity-50' : ''}">
             <div>
-                <p class="text-xs font-bold">${t.title}</p>
+                <p class="text-xs font-bold">${escapeHtml(t.title)}</p>
                 <div class="flex items-center gap-2 mt-0.5 flex-wrap">
                     <span class="text-[9px] text-green-400">${t.reward} DASH</span>
                     <span class="text-[8px] text-slate-500 uppercase font-black">${t.type || 'auto'}</span>

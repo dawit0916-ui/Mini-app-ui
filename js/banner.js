@@ -51,12 +51,12 @@ function renderBannerSlides() {
   if (!track) return;
 
   track.innerHTML = bannerSlides.map((s, i) => `
-    <div class="banner-slide" data-index="${i}" data-slide-id="${s._id || ''}" data-action-type="${s.actionType}" data-action-target="${s.actionTarget}">
-      <img src="${lightBanner(s.imageUrl)}" data-orig="${s.imageUrl}" onerror="if(this.dataset.orig&&this.src.indexOf(this.dataset.orig)===-1){this.src=this.dataset.orig}" alt="${s.title || ''}" draggable="false" ${i === 0 ? '' : 'loading="lazy"'}>
+    <div class="banner-slide" data-index="${i}" data-slide-id="${escapeHtml(s._id || '')}" data-action-type="${escapeHtml(s.actionType)}" data-action-target="${escapeHtml(s.actionTarget)}">
+      <img src="${escapeHtml(lightBanner(s.imageUrl))}" data-orig="${escapeHtml(s.imageUrl)}" onerror="if(this.dataset.orig&&this.src.indexOf(this.dataset.orig)===-1){this.src=this.dataset.orig}" alt="${escapeHtml(s.title || '')}" draggable="false" ${i === 0 ? '' : 'loading="lazy"'}>
       ${(s.title || s.subtitle) ? `
         <div class="banner-slide-text">
-          ${s.title ? `<p class="banner-slide-title">${s.title}</p>` : ''}
-          ${s.subtitle ? `<p class="banner-slide-subtitle">${s.subtitle}</p>` : ''}
+          ${s.title ? `<p class="banner-slide-title">${escapeHtml(s.title)}</p>` : ''}
+          ${s.subtitle ? `<p class="banner-slide-subtitle">${escapeHtml(s.subtitle)}</p>` : ''}
         </div>
       ` : ''}
     </div>
@@ -245,7 +245,7 @@ function renderAdminBannerList() {
     <div class="bg-white/5 p-3 rounded-xl flex gap-3 items-center ${!s.isActive ? 'opacity-40' : ''}">
       <img src="${s.imageUrl}" class="w-16 rounded-lg" style="aspect-ratio:16/9; object-fit:cover;">
       <div class="flex-1 min-w-0">
-        <p class="text-xs font-bold text-white truncate">${s.title || '(untitled)'}</p>
+        <p class="text-xs font-bold text-white truncate">${escapeHtml(s.title || '(untitled)')}</p>
         <p class="text-[9px] text-slate-500">Order ${s.order} · ${s.actionType}${s.actionTarget ? ' → ' + s.actionTarget : ''}</p>
         <p class="text-[9px] text-slate-500">${s.clickCount || 0} clicks${s.resetClicksAt ? ' · reset ' + timeAgoShort(s.resetClicksAt) : ''}</p>
       </div>

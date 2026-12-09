@@ -61,7 +61,7 @@ async function loadAdminTickets(filter = 'open') {
                     ${t.admin_reply ? `
                         <div class="mt-2 border-t border-white/5 pt-2">
                             <p class="text-[9px] text-teal-400 font-black uppercase mb-1">Admin Reply</p>
-                            <p class="text-[10px] text-slate-300">${(t.admin_reply || '').substring(0, 60)}${(t.admin_reply || '').length > 60 ? '...' : ''}</p>
+                            <p class="text-[10px] text-slate-300">${escapeHtml((t.admin_reply || '').substring(0, 60))}${(t.admin_reply || '').length > 60 ? '...' : ''}</p>
                         </div>
                     ` : ''}
                 </div>

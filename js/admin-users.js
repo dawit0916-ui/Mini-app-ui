@@ -144,9 +144,9 @@ async function loadUserDirectory() {
     <div onclick="document.getElementById('search-user-id').value='${u.user_id}'; searchUser();" class="glass p-3 flex justify-between items-center border-l-2 ${u.is_banned ? 'border-red-500 bg-red-500/5' : 'border-slate-500/40'} active:scale-[0.99] transition-all cursor-pointer">
         <div>
             <div class="flex items-center gap-1.5">
-                <p class="text-xs font-bold text-white">${u.first_name || (u.username ? '@' + u.username : 'ID: ' + u.user_id)}</p>
+                <p class="text-xs font-bold text-white">${escapeHtml(u.first_name || (u.username ? '@' + u.username : 'ID: ' + u.user_id))}</p>
             </div>
-            <p class="text-[9px] font-bold text-slate-400">ID: ${u.user_id}${u.username ? ' · @' + u.username : ''}</p>
+            <p class="text-[9px] font-bold text-slate-400">ID: ${u.user_id}${u.username ? ' · @' + escapeHtml(u.username) : ''}</p>
         </div>
         <div class="text-right">
             <p class="text-[10px] font-black text-green-400">${(u.balance || 0).toFixed(2)} DASH</p>

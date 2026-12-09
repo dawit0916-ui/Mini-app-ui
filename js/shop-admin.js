@@ -29,7 +29,7 @@ async function loadAdminCourses() {
             <div class="glass p-3 rounded-xl border border-purple-500/20">
                 <div class="flex justify-between items-start mb-2">
                     <div class="flex-1">
-                        <h5 class="text-xs font-black text-white">${course.title}${course.active === false ? ' <span class="text-[8px] text-orange-400">(inactive)</span>' : ''}</h5>
+                        <h5 class="text-xs font-black text-white">${escapeHtml(course.title)}${course.active === false ? ' <span class="text-[8px] text-orange-400">(inactive)</span>' : ''}</h5>
                         <p class="text-[8px] text-slate-500">${course.category} • ${course.price} DASH</p>
                     </div>
                     <div class="flex gap-2">
@@ -179,7 +179,7 @@ async function loadAdminAPKs() {
             <div class="glass p-3 rounded-xl border border-blue-500/20">
                 <div class="flex justify-between items-start">
                     <div class="flex-1">
-                        <h5 class="text-xs font-black text-white">${apk.title}${apk.active === false ? ' <span class="text-[8px] text-orange-400">(inactive)</span>' : ''}</h5>
+                        <h5 class="text-xs font-black text-white">${escapeHtml(apk.title)}${apk.active === false ? ' <span class="text-[8px] text-orange-400">(inactive)</span>' : ''}</h5>
                         <p class="text-[8px] text-slate-500">${apk.price} DASH</p>
                     </div>
                     <div class="flex gap-2">

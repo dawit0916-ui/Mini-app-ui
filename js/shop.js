@@ -128,13 +128,13 @@ function renderCourses() {
             <div class="w-full h-24 rounded-xl overflow-hidden mb-2">
                 <img
                     src="${thumbnail}"
-                    alt="${course.title}"
+                    alt="${escapeHtml(course.title)}"
                     class="w-full h-full object-cover"
                     onerror="this.src='assets/thumbnails/default.png'">
             </div>
 
             <h4 class="text-xs font-black text-white mb-1 line-clamp-2">
-                ${course.title}
+                ${escapeHtml(course.title)}
             </h4>
 
             <p class="text-[9px] text-slate-500 mb-2">
@@ -170,7 +170,7 @@ function renderAPKs() {
             <div class="w-full h-24 bg-gradient-to-br from-blue-500/20 to-cyan-500/20 rounded-xl mb-2 flex items-center justify-center">
                 <span class="text-3xl">📱</span>
             </div>
-            <h4 class="text-xs font-black text-white mb-1 line-clamp-2">${apk.title}</h4>
+            <h4 class="text-xs font-black text-white mb-1 line-clamp-2">${escapeHtml(apk.title)}</h4>
             <p class="text-[9px] text-slate-500 mb-2">Application</p>
             <div class="flex justify-between items-end">
                 <span class="text-[10px] font-black text-yellow-400">${apk.price} DASH</span>
@@ -194,7 +194,7 @@ async function openAPKDetail(productId) {
         
         let contentHTML = `
             <div class="glass p-3 rounded-xl border border-white/5">
-                <p class="text-[9px] text-slate-500 uppercase font-black mb-3">${product.description}</p>
+                <p class="text-[9px] text-slate-500 uppercase font-black mb-3">${escapeHtml(product.description)}</p>
             </div>
         `;
 
@@ -228,13 +228,13 @@ function renderMyPurchases() {
             <div class="flex gap-3 items-start mb-3">
                 <img
                     src="${thumbnail}"
-                    alt="${purchase.productId.title}"
+                    alt="${escapeHtml(purchase.productId.title)}"
                     class="w-16 h-16 rounded-xl object-cover"
                     onerror="this.src='assets/thumbnails/default.png'">
 
                 <div class="flex-1">
                     <div class="flex justify-between items-start">
-                        <h4 class="text-xs font-black text-white">${purchase.productId.title}</h4>
+                        <h4 class="text-xs font-black text-white">${escapeHtml(purchase.productId.title)}</h4>
                         <span class="text-[8px] px-2 py-1 bg-green-500/20 text-green-400 rounded font-black">Owned</span>
                     </div>
 
@@ -279,13 +279,13 @@ async function openCourseDetail(productId) {
                 <div class="w-full h-44 rounded-xl overflow-hidden mb-3">
                     <img
                         src="${thumbnail}"
-                        alt="${product.title}"
+                        alt="${escapeHtml(product.title)}"
                         class="w-full h-full object-cover"
                         onerror="this.src='assets/thumbnails/default.png'">
                 </div>
 
                 <p class="text-[9px] text-slate-500 uppercase font-black mb-3">
-                    ${product.description}
+                    ${escapeHtml(product.description)}
                 </p>
 
             </div>

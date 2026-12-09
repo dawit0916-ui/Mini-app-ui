@@ -79,7 +79,7 @@ async function loadAdminData() {
             container.insertAdjacentHTML('beforeend', `
                 <div class="glass p-4 border-l-2 border-green-500/50 flex justify-between items-center">
                     <div>
-                        <p class="text-xs font-bold">${item.title}</p>
+                        <p class="text-xs font-bold">${escapeHtml(item.title)}</p>
                         <p class="text-[9px] text-slate-500">${new Date(item.date).toLocaleDateString()}</p>
                     </div>
                     <p class="text-xs font-black text-green-400">+${item.reward} DASH</p>
