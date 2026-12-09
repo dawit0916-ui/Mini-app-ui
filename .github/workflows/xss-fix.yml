@@ -1,0 +1,92 @@
+name: One-time XSS fix (delete after use)
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: write
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Apply edits
+        run: |
+          node - <<'EOF'
+          const fs = require('fs');
+          const edits = [
+            // referrals.js (friend names shown to the inviter)
+            ['js/referrals.js', "const initial = displayName.charAt(0).toUpperCase();", "const initial = escapeHtml(displayName.charAt(0).toUpperCase());"],
+            ['js/referrals.js', '<p class="text-sm font-black text-white truncate">${displayName}</p>', '<p class="text-sm font-black text-white truncate">${escapeHtml(displayName)}</p>'],
+            ['js/referrals.js', "filterTasks('${name}', this)\" class=\"category-chip\">${name}</button>", "filterTasks(decodeURIComponent('${encodeURIComponent(name).replace(/'/g, '%27')}'), this)\" class=\"category-chip\">${escapeHtml(name)}</button>"],
+            // admin-users.js
+            ['js/admin-users.js', "${u.first_name || (u.username ? '@' + u.username : 'ID: ' + u.user_id)}", "${escapeHtml(u.first_name || (u.username ? '@' + u.username : 'ID: ' + u.user_id))}"],
+            ['js/admin-users.js', "${u.username ? ' · @' + u.username : ''}", "${u.username ? ' · @' + escapeHtml(u.username) : ''}"],
+            // admin-tickets.js
+            ['js/admin-tickets.js', "${(t.admin_reply || '').substring(0, 60)}${", "${escapeHtml((t.admin_reply || '').substring(0, 60))}${"],
+            // admin-console.js
+            ['js/admin-console.js', "word-break:break-all\">${e.message}</span>", "word-break:break-all\">${escapeHtml(e.message)}</span>"],
+            ['js/admin-console.js', "Network error: ${e.message}</div>", "Network error: ${escapeHtml(e.message)}</div>"],
+            ['js/admin-console.js', "${(a.first_name || a.username || 'A').charAt(0).toUpperCase()}", "${escapeHtml((a.first_name || a.username || 'A').charAt(0).toUpperCase())}"],
+            ['js/admin-console.js', "${a.first_name || 'Admin'}</p>", "${escapeHtml(a.first_name || 'Admin')}</p>"],
+            ['js/admin-console.js', "${a.username ? '@' + a.username : 'ID: ' + a.user_id}", "${a.username ? '@' + escapeHtml(a.username) : 'ID: ' + a.user_id}"],
+            ['js/admin-console.js', "${log.description || log.action}</p>", "${escapeHtml(log.description || log.action)}</p>"],
+            // admin-settings.js
+            ['js/admin-settings.js', '<p class="text-xs font-bold">${item.title}</p>', '<p class="text-xs font-bold">${escapeHtml(item.title)}</p>'],
+            // shop-admin.js
+            ['js/shop-admin.js', "text-white\">${course.title}${", "text-white\">${escapeHtml(course.title)}${"],
+            ['js/shop-admin.js', "text-white\">${apk.title}${", "text-white\">${escapeHtml(apk.title)}${"],
+            // banner.js
+            ['js/banner.js', 'data-slide-id="${s._id || \'\'}" data-action-type="${s.actionType}" data-action-target="${s.actionTarget}"', 'data-slide-id="${escapeHtml(s._id || \'\')}" data-action-type="${escapeHtml(s.actionType)}" data-action-target="${escapeHtml(s.actionTarget)}"'],
+            ['js/banner.js', '<img src="${lightBanner(s.imageUrl)}" data-orig="${s.imageUrl}"', '<img src="${escapeHtml(lightBanner(s.imageUrl))}" data-orig="${escapeHtml(s.imageUrl)}"'],
+            ['js/banner.js', 'alt="${s.title || \'\'}" draggable="false"', 'alt="${escapeHtml(s.title || \'\')}" draggable="false"'],
+            ['js/banner.js', 'banner-slide-title">${s.title}</p>', 'banner-slide-title">${escapeHtml(s.title)}</p>'],
+            ['js/banner.js', 'banner-slide-subtitle">${s.subtitle}</p>', 'banner-slide-subtitle">${escapeHtml(s.subtitle)}</p>'],
+            ['js/banner.js', "truncate\">${s.title || '(untitled)'}</p>", "truncate\">${escapeHtml(s.title || '(untitled)')}</p>"],
+            // shop.js
+            ['js/shop.js', 'alt="${course.title}"', 'alt="${escapeHtml(course.title)}"'],
+            ['js/shop.js', '                ${course.title}\n', '                ${escapeHtml(course.title)}\n'],
+            ['js/shop.js', 'line-clamp-2">${apk.title}</h4>', 'line-clamp-2">${escapeHtml(apk.title)}</h4>'],
+            ['js/shop.js', 'alt="${purchase.productId.title}"', 'alt="${escapeHtml(purchase.productId.title)}"'],
+            ['js/shop.js', 'text-white">${purchase.productId.title}</h4>', 'text-white">${escapeHtml(purchase.productId.title)}</h4>'],
+            ['js/shop.js', 'alt="${product.title}"', 'alt="${escapeHtml(product.title)}"'],
+            ['js/shop.js', 'mb-3">${product.description}</p>', 'mb-3">${escapeHtml(product.description)}</p>'],
+            ['js/shop.js', '                    ${product.description}\n', '                    ${escapeHtml(product.description)}\n'],
+            // tasks.js / youtube-tasks.js
+            ['js/tasks.js', '<p class="text-xs font-bold">${t.title}</p>', '<p class="text-xs font-bold">${escapeHtml(t.title)}</p>'],
+            ['js/youtube-tasks.js', 'text-white truncate">${t.title}</h4>', 'text-white truncate">${escapeHtml(t.title)}</h4>'],
+            ['js/youtube-tasks.js', 'font-bold truncate">${t.title}</p>', 'font-bold truncate">${escapeHtml(t.title)}</p>'],
+          ];
+          const files = {}; let bad = 0;
+          for (const [f, find, rep] of edits) {
+            if (!(f in files)) files[f] = fs.readFileSync(f, 'utf8');
+            const parts = files[f].split(find);
+            const already = files[f].includes(rep);
+            if (parts.length === 2) { files[f] = parts.join(rep); console.log('OK      ', f, '|', find.slice(0, 50)); }
+            else if (parts.length === 1 && already) { console.log('SKIP(done)', f, '|', find.slice(0, 50)); }
+            else { console.log('FAIL(' + (parts.length - 1) + ' matches)', f, '|', find.slice(0, 60)); bad++; }
+          }
+          if (bad) { console.log('\n' + bad + ' edit(s) failed. Nothing was written.'); process.exit(1); }
+          for (const f in files) fs.writeFileSync(f, files[f]);
+          console.log('\nAll edits applied.');
+          EOF
+      - name: Check syntax
+        run: |
+          for f in js/*.js; do node --check "$f"; done
+      - name: Commit and start the build
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git add js
+          if git diff --cached --quiet; then
+            echo "Nothing to change"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git commit -m "security: escape user-controlled text"
+          git pull --rebase
+          git push
+          gh workflow run tailwind.yml
